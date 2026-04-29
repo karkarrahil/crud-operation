@@ -32,19 +32,25 @@ form.addEventListener('submit', function (e) {
 
 
 function renderTodoList() {
+    localStorage.setItem('todoList', JSON.stringify(todoList));
     const todoListHTML = todoList.map(todo => {
         return `<li class="list-group-item todo-item">
                     <span class="todo-text">${todo.toDoText}</span>
                     <div>
                         <button class="btn btn-success btn-sm">✔</button>
                         <button class="btn btn-warning btn-sm">✏</button>
-                        <button class="btn btn-danger btn-sm">🗑</button>
+                        <button class="btn btn-danger btn-sm" onClick="deleteTodo(${todo.id})">🗑</button>
                     </div>
                 </li>`
     });
     todoItemsList.innerHTML = todoListHTML.join('');
 }
 
+function deleteTodo(id) {
+    const findTOdoIndex = todoList.findIndex((ele) => ele.id === id)
+    todoList.splice(findTOdoIndex, 1)
+    renderTodoList()
+}
 
 
 function addTodo(text) {
@@ -54,7 +60,6 @@ function addTodo(text) {
         completed: false,
     }
     todoList.push(newTodo);
-    localStorage.setItem('todoList', JSON.stringify(todoList));
     renderTodoList()
 }
 
