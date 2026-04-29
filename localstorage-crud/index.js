@@ -27,15 +27,23 @@ function renderTodoList() {
     localStorage.setItem('todoList', JSON.stringify(todoList));
     const todoListHTML = todoList.map(todo => {
         return `<li class="list-group-item todo-item">
-                    <span class="todo-text">${todo.toDoText}</span>
+                    <span class="todo-text ${todo.completed && 'text-decoration-line-through'}">${todo.toDoText}</span>
                     <div>
-                        <button class="btn btn-success btn-sm">✔</button>
+                        <button class="btn btn-success btn-sm" onClick="toggleComplete(${todo.id})">✔</button>
                         <button class="btn btn-warning btn-sm" onClick="editTask(${todo.id})">✏</button>
                         <button class="btn btn-danger btn-sm" onClick="deleteTodo(${todo.id})">🗑</button>
                     </div>
                 </li>`
     });
     todoItemsList.innerHTML = todoListHTML.join('');
+}
+
+function toggleComplete(id) {
+    const task = todoList.find((ele) => ele.id === id);
+    if (task) {
+        task.completed = !task.completed;
+        renderTodoList();
+    }
 }
 
 function deleteTodo(id) {
