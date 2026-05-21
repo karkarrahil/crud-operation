@@ -9,10 +9,10 @@ const wind = document.getElementById("wind");
 const visibility = document.getElementById("visibility");
 const wheatherContainer = document.getElementById("wheather-container");
 
-const WEATHER_API_KEY = "39ebe48aa56a4f6f81222003260305";
+const WEATHER_API_KEY = process.env.REACT_APP_WEATHER_API_KEY || import.meta.env.VITE_WEATHER_API_KEY;
 const API_URL = `https://api.weatherapi.com/v1/forecast.json?key=${WEATHER_API_KEY}&q=London&days=2&aqi=no`
 
-console.log(WEATHER_API_KEY);
+console.log("API Key loaded");
 
 async function successCallback(position) {
     try {
@@ -27,7 +27,7 @@ async function successCallback(position) {
     }
 }
 
-// i also need to show next 10 hour weather from the api response, so i need to create function for <!-- i also need to show mornigng to night hour with apple weather like icon weather from the api response, so i need to create function for that and call it in the success callback function with icon -->
+// i also need to show next 10 hour weather from the api response, so i need to create function for <!-- i also need to show mornigng to night hour with apple weather like icon weather from the api re[...]
 
 function updateHourlyForecast(hourlyData) {
     const hourlyForecastContainer =
